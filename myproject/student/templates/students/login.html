@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f97316', /* orange-500 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-orange-50">
+
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+        <h2 class="text-3xl font-bold text-center text-primary mb-6">
+            Login
+        </h2>
+
+        {% if error %}
+            <p class="mb-4 text-sm text-red-600 text-center">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    required
+                >
+            </div>
+
+            <div>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-primary text-white py-2 rounded-lg font-semibold hover:bg-orange-600 transition"
+            >
+                Login
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don’t have an account?
+            <a href="{% url 'signup' %}" class="text-primary font-semibold hover:underline">
+                Create account
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>
